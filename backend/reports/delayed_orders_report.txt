@@ -1,0 +1,28 @@
+AGENTFLOW AI - BUSINESS REPORT
+=============================================
+Generated: 2026-12-22 20:51:54
+
+ORDER SUMMARY
+------------------------------
+Total orders: 5
+Delayed orders: 3
+
+AFFECTED CUSTOMERS
+------------------------------
+Customer: John Smith
+Email: john@example.com
+Order: ORD1001
+Product: Laptop
+
+Customer: Michael Brown
+Email: michael@example.com
+Order: ORD1003
+Product: Smartphone
+
+Customer: David Taylor
+Email: david@example.com
+Order: ORD1005
+Product: Monitor
+
+=============================================
+End of report
