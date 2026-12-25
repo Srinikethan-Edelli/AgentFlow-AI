@@ -117,3 +117,21 @@ GitHub: https://github.com/Srinikethan-Edelli
 ---
 
 *Built as an AI-powered business automation and workflow orchestration project.*
+
+
+## Application Screenshots
+
+### 1. Main Dashboard
+![AgentFlow AI Dashboard] "c:\Users\Rohith\OneDrive\Pictures\Screenshots\Screenshot (826).png"
+
+### 2. Workflow Execution
+![Workflow Execution] "c:\Users\Rohith\OneDrive\Pictures\Screenshots\Screenshot (827).png"
+
+### 3. Review Agent Report
+![Review Agent] "c:\Users\Rohith\OneDrive\Pictures\Screenshots\Screenshot (828).png"
+
+### 4. Human Approval Management
+![Approvals] "C:\Users\Rohith\OneDrive\Pictures\Screenshots\Screenshot (829).png"
+
+### 5. Monitoring and Analytics
+![Monitoring] "C:\Users\Rohith\OneDrive\Pictures\Screenshots\Screenshot (830).png"
