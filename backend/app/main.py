@@ -1,4 +1,6 @@
 
+import os
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -23,6 +25,7 @@ from app.tools.email_tools import (
 )
 
 from app.agents.planner import create_execution_plan
+from app.database.seed import seed_database
 from app.agents.graph import run_agentflow
 
 from app.database.approval import (
@@ -56,12 +59,20 @@ app = FastAPI(
 )
 
 
+AGENTFLOW_MODE = os.getenv("AGENTFLOW_MODE", "ollama").strip().lower()
+
+CORS_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173"
+    ).split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173"
-    ],
+    allow_origins=CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"]
@@ -90,12 +101,14 @@ def current_timestamp():
 @app.on_event("startup")
 def startup_event():
 
+    seed_database()
     initialize_approvals()
     initialize_logs()
     initialize_workflow_history()
 
     print("AgentFlow AI database initialized.")
     print("Agent Activity Monitoring enabled.")
+    print(f"AgentFlow AI mode: {AGENTFLOW_MODE}")
 
 
 @app.get("/")
@@ -119,6 +132,25 @@ def health():
 
 @app.post("/chat")
 def chat(request: ChatRequest):
+
+    if AGENTFLOW_MODE == "demo":
+        plan = create_execution_plan(request.message)
+
+        tools = ", ".join(
+            task["tool"]
+            for task in plan["tasks"]
+        )
+
+        return {
+            "success": True,
+            "reply": (
+                "AgentFlow AI is running in hosted demo mode. "
+                "I can create rule-based business workflow plans "
+                "using the sample order database. "
+                f"For your request, the planned tools are: {tools}. "
+                "This demo does not use a hosted AI model."
+            )
+        }
 
     try:
 
